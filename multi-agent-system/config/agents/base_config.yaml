@@ -1,0 +1,102 @@
+# Base Agent Configuration
+# This file contains common configuration settings shared by all agents
+
+# Agent Lifecycle Settings
+lifecycle:
+  startup_timeout: 30  # seconds
+  shutdown_timeout: 15  # seconds
+  heartbeat_interval: 60  # seconds
+  health_check_interval: 30  # seconds
+
+# Communication Settings
+communication:
+  message_timeout: 30  # seconds
+  max_message_size: 1048576  # 1MB in bytes
+  retry_attempts: 3
+  retry_delay: 1.0  # seconds
+  batch_size: 100
+  queue_size: 1000
+
+# Memory Settings
+memory:
+  short_term:
+    max_size: 1000
+    default_ttl: 3600  # 1 hour in seconds
+    cleanup_interval: 300  # 5 minutes
+  long_term:
+    enabled: true
+    auto_save_interval: 600  # 10 minutes
+    max_entries: 10000
+    importance_threshold: 0.3
+
+# Task Processing
+task_processing:
+  max_concurrent_tasks: 5
+  task_timeout: 300  # 5 minutes
+  queue_timeout: 60  # 1 minute
+  priority_levels: 4
+  auto_retry: true
+  max_retries: 3
+
+# Performance Settings
+performance:
+  cpu_limit: 80  # percentage
+  memory_limit: 512  # MB
+  disk_limit: 1024  # MB
+  network_timeout: 30  # seconds
+
+# Logging Settings
+logging:
+  level: INFO
+  structured: true
+  include_context: true
+  max_log_size: 10485760  # 10MB
+  backup_count: 5
+  performance_logging: true
+
+# Security Settings
+security:
+  enable_encryption: false
+  validate_messages: true
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_size: 20
+  sandbox:
+    enabled: true
+    resource_limits: true
+
+# Monitoring Settings
+monitoring:
+  metrics_enabled: true
+  health_checks: true
+  performance_tracking: true
+  alert_thresholds:
+    cpu_usage: 90  # percentage
+    memory_usage: 85  # percentage
+    error_rate: 5  # percentage
+    response_time: 5000  # milliseconds
+
+# Error Handling
+error_handling:
+  auto_recovery: true
+  escalation_enabled: true
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 5
+    recovery_timeout: 60  # seconds
+  dead_letter_queue: true
+
+# Capabilities Framework
+capabilities:
+  auto_discovery: true
+  capability_timeout: 10  # seconds
+  version_checking: true
+  compatibility_mode: strict
+
+# Development Settings
+development:
+  debug_mode: false
+  profiling: false
+  mock_external_services: false
+  test_mode: false

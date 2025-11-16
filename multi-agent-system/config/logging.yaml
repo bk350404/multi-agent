@@ -1,0 +1,366 @@
+# Logging Configuration
+# Centralized logging configuration for the multi-agent system
+
+# Global Logging Settings
+logging:
+  version: 1
+  disable_existing_loggers: false
+  
+  # Log Levels
+  levels:
+    CRITICAL: 50
+    ERROR: 40
+    WARNING: 30
+    INFO: 20
+    DEBUG: 10
+    NOTSET: 0
+  
+  # Formatters
+  formatters:
+    # Standard formatter for console output
+    standard:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+      datefmt: "%Y-%m-%d %H:%M:%S"
+      
+    # Detailed formatter for file output
+    detailed:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(module)s - %(funcName)s:%(lineno)d - %(message)s"
+      datefmt: "%Y-%m-%d %H:%M:%S"
+      
+    # JSON formatter for structured logging
+    json:
+      format: "%(asctime)s"
+      class: "pythonjsonlogger.jsonlogger.JsonFormatter"
+      
+    # Structured formatter with context
+    structured:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(agent_id)s - %(component)s - %(message)s"
+      datefmt: "%Y-%m-%d %H:%M:%S"
+      
+    # Performance formatter
+    performance:
+      format: "%(asctime)s - PERF - %(name)s - %(message)s - duration=%(duration)s - memory=%(memory)s"
+      datefmt: "%Y-%m-%d %H:%M:%S"
+      
+    # Security formatter
+    security:
+      format: "%(asctime)s - SEC - %(levelname)s - %(name)s - %(message)s - user=%(user)s - ip=%(ip)s"
+      datefmt: "%Y-%m-%d %H:%M:%S"
+
+  # Handlers
+  handlers:
+    # Console handler
+    console:
+      class: logging.StreamHandler
+      level: INFO
+      formatter: standard
+      stream: ext://sys.stdout
+      
+    # File handler for general logs
+    file:
+      class: logging.handlers.RotatingFileHandler
+      level: DEBUG
+      formatter: detailed
+      filename: data/logs/system/multi-agent-system.log
+      maxBytes: 10485760  # 10MB
+      backupCount: 5
+      encoding: utf8
+      
+    # File handler for error logs
+    error_file:
+      class: logging.handlers.RotatingFileHandler
+      level: ERROR
+      formatter: detailed
+      filename: data/logs/system/errors.log
+      maxBytes: 10485760  # 10MB
+      backupCount: 10
+      encoding: utf8
+      
+    # JSON file handler for structured logs
+    json_file:
+      class: logging.handlers.TimedRotatingFileHandler
+      level: INFO
+      formatter: json
+      filename: data/logs/system/structured.log
+      when: midnight
+      interval: 1
+      backupCount: 30
+      encoding: utf8
+      
+    # Performance logs
+    performance_file:
+      class: logging.handlers.RotatingFileHandler
+      level: INFO
+      formatter: performance
+      filename: data/logs/system/performance.log
+      maxBytes: 52428800  # 50MB
+      backupCount: 3
+      encoding: utf8
+      
+    # Security logs
+    security_file:
+      class: logging.handlers.RotatingFileHandler
+      level: WARNING
+      formatter: security
+      filename: data/logs/system/security.log
+      maxBytes: 10485760  # 10MB
+      backupCount: 10
+      encoding: utf8
+      
+    # Syslog handler (for production)
+    syslog:
+      class: logging.handlers.SysLogHandler
+      level: WARNING
+      formatter: structured
+      address: ["localhost", 514]
+      facility: local0
+      
+    # SMTP handler for critical errors
+    smtp:
+      class: logging.handlers.SMTPHandler
+      level: CRITICAL
+      formatter: detailed
+      mailhost: ["smtp.company.com", 587]
+      fromaddr: "alerts@company.com"
+      toaddrs: ["ops@company.com"]
+      subject: "Critical Error in Multi-Agent System"
+      credentials: ["${SMTP_USER}", "${SMTP_PASSWORD}"]
+      secure: []
+
+  # Loggers
+  loggers:
+    # Root logger
+    root:
+      level: INFO
+      handlers: [console, file, error_file]
+      propagate: false
+      
+    # Multi-agent system logger
+    multi_agent_system:
+      level: INFO
+      handlers: [console, file, json_file]
+      propagate: false
+      qualname: multi_agent_system
+      
+    # Agent loggers
+    agent:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: agent
+      
+    agent.orchestrator:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: agent.orchestrator
+      
+    agent.researcher:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: agent.researcher
+      
+    agent.analyzer:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: agent.analyzer
+      
+    agent.executor:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: agent.executor
+      
+    # System component loggers
+    system:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: system
+      
+    system.message_bus:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: system.message_bus
+      
+    system.memory:
+      level: INFO
+      handlers: [file, json_file]
+      propagate: false
+      qualname: system.memory
+      
+    system.security:
+      level: WARNING
+      handlers: [file, security_file]
+      propagate: false
+      qualname: system.security
+      
+    # Performance logger
+    performance:
+      level: INFO
+      handlers: [performance_file]
+      propagate: false
+      qualname: performance
+      
+    # Security logger
+    security:
+      level: WARNING
+      handlers: [security_file, syslog]
+      propagate: false
+      qualname: security
+      
+    # Third-party library loggers
+    urllib3:
+      level: WARNING
+      handlers: [file]
+      propagate: false
+      qualname: urllib3
+      
+    requests:
+      level: WARNING
+      handlers: [file]
+      propagate: false
+      qualname: requests
+      
+    asyncio:
+      level: WARNING
+      handlers: [file]
+      propagate: false
+      qualname: asyncio
+
+# Environment-specific overrides
+environments:
+  development:
+    root_level: DEBUG
+    console_level: DEBUG
+    file_level: DEBUG
+    handlers: [console, file, error_file]
+    
+  staging:
+    root_level: INFO
+    console_level: INFO
+    file_level: DEBUG
+    handlers: [console, file, error_file, json_file]
+    
+  production:
+    root_level: WARNING
+    console_level: WARNING
+    file_level: INFO
+    handlers: [file, error_file, json_file, syslog, smtp]
+
+# Log Rotation Settings
+rotation:
+  # File rotation
+  file_rotation:
+    max_size: 10485760  # 10MB
+    backup_count: 5
+    
+  # Time-based rotation
+  time_rotation:
+    when: midnight
+    interval: 1
+    backup_count: 30
+    
+  # Compression
+  compression:
+    enabled: true
+    format: gzip
+
+# Log Aggregation
+aggregation:
+  # Elasticsearch
+  elasticsearch:
+    enabled: false
+    hosts: ["elasticsearch.internal:9200"]
+    index_pattern: "multi-agent-system-{environment}-{date}"
+    doc_type: "_doc"
+    timeout: 30
+    
+  # Fluentd
+  fluentd:
+    enabled: false
+    host: fluentd.internal
+    port: 24224
+    tag: multi-agent-system
+    
+  # Logstash
+  logstash:
+    enabled: false
+    host: logstash.internal
+    port: 5000
+    version: 1
+
+# Monitoring and Alerting
+monitoring:
+  # Log monitoring
+  log_monitoring:
+    enabled: true
+    error_threshold: 10  # errors per minute
+    warning_threshold: 50  # warnings per minute
+    
+  # Metrics
+  metrics:
+    log_volume: true
+    error_rate: true
+    response_time: true
+    
+  # Alerts
+  alerts:
+    critical_errors: true
+    high_error_rate: true
+    log_volume_spike: true
+    disk_space_low: true
+
+# Security Settings
+security:
+  # Log sanitization
+  sanitization:
+    enabled: true
+    pii_removal: true
+    sensitive_data_masking: true
+    
+  # Access control
+  access_control:
+    log_file_permissions: "640"
+    log_directory_permissions: "750"
+    
+  # Encryption
+  encryption:
+    enabled: false  # Enable for sensitive environments
+    algorithm: AES256
+    key_rotation: true
+
+# Performance Settings
+performance:
+  # Buffering
+  buffering:
+    enabled: true
+    buffer_size: 8192
+    flush_interval: 5  # seconds
+    
+  # Async logging
+  async_logging:
+    enabled: true
+    queue_size: 1000
+    
+  # Sampling
+  sampling:
+    enabled: false
+    sample_rate: 0.1  # 10% sampling
+
+# Debugging
+debugging:
+  # Debug logging
+  debug_logging:
+    enabled: false
+    verbose_tracebacks: true
+    include_locals: false
+    
+  # Profiling
+  profiling:
+    enabled: false
+    profile_calls: false
+    profile_memory: false

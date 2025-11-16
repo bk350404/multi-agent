@@ -1,0 +1,52 @@
+# Core dependencies
+asyncio-mqtt==0.16.1
+pydantic==2.5.0
+pyyaml==6.0.1
+redis==5.0.1
+aioredis==2.0.1
+pika==1.3.2
+kafka-python==2.0.2
+sqlalchemy==2.0.23
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# AI/ML dependencies
+openai==1.3.7
+anthropic==0.7.7
+transformers==4.36.0
+torch==2.1.1
+numpy==1.24.3
+scikit-learn==1.3.2
+faiss-cpu==1.7.4
+sentence-transformers==2.2.2
+
+# Web framework
+fastapi==0.104.1
+uvicorn==0.24.0
+websockets==12.0
+graphene==3.3
+strawberry-graphql==0.215.1
+
+# Monitoring and logging
+prometheus-client==0.19.0
+structlog==23.2.0
+sentry-sdk==1.38.0
+
+# Security
+cryptography==41.0.7
+passlib==1.7.4
+python-jose==3.3.0
+bcrypt==4.1.2
+
+# Utilities
+click==8.1.7
+python-dotenv==1.0.0
+tenacity==8.2.3
+httpx==0.25.2
+aiofiles==23.2.1
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+factory-boy==3.3.0

@@ -1,0 +1,237 @@
+# Researcher Agent Configuration
+# Specialized agent for information gathering and research tasks
+
+# Inherit base configuration
+extends: base_config.yaml
+
+# Agent Identity
+agent:
+  name: "ResearcherAgent"
+  type: "researcher"
+  version: "1.0.0"
+  description: "Specialized agent for conducting research and gathering information"
+
+# Research-Specific Settings
+research:
+  # Research Configuration
+  max_search_results: 10
+  research_depth: "medium"  # shallow, medium, deep
+  fact_checking: true
+  cross_reference_sources: true
+  source_credibility_check: true
+  
+  # Search Engines
+  search_engines:
+    primary: "duckduckgo"
+    fallback: ["google", "bing"]
+    timeout: 30  # seconds per search
+    rate_limit_delay: 1.0  # seconds between requests
+    
+  # Content Processing
+  content_processing:
+    max_content_length: 10000  # characters
+    extract_metadata: true
+    summarization: true
+    keyword_extraction: true
+    language_detection: true
+    
+  # Research Sessions
+  sessions:
+    max_concurrent_sessions: 5
+    session_timeout: 1800  # 30 minutes
+    auto_save_interval: 300  # 5 minutes
+    max_findings_per_session: 100
+    
+# Web Search Configuration
+web_search:
+  default_engine: "duckduckgo"
+  timeout: 30  # seconds
+  max_results: 10
+  user_agent: "MultiAgentSystem-Researcher/1.0"
+  
+  # Search Filters
+  filters:
+    content_types: ["articles", "papers", "news", "forums"]
+    languages: ["en", "es", "fr", "de"]
+    date_ranges: ["day", "week", "month", "year", "all"]
+    
+  # API Keys (use environment variables in production)
+  api_keys:
+    google_api_key: "${GOOGLE_API_KEY}"
+    google_cx: "${GOOGLE_CX}"
+    bing_api_key: "${BING_API_KEY}"
+    
+# Database Research
+database:
+  enabled: false  # Enable when database access is needed
+  supported_types: ["postgresql", "mysql", "mongodb", "elasticsearch"]
+  connection_timeout: 30  # seconds
+  query_timeout: 60  # seconds
+  max_results: 1000
+  
+  # Query Optimization
+  optimization:
+    use_indexes: true
+    query_caching: true
+    result_pagination: true
+    
+# API Research
+api_research:
+  timeout: 30  # seconds
+  max_retries: 3
+  retry_delay: 2.0  # seconds
+  
+  # Supported APIs
+  supported_apis: ["rest", "graphql", "soap"]
+  authentication_types: ["api_key", "oauth", "basic_auth"]
+  
+  # Rate Limiting
+  rate_limiting:
+    requests_per_minute: 60
+    burst_size: 10
+    
+# Data Analysis and Synthesis
+analysis:
+  # Text Analysis
+  text_analysis:
+    sentiment_analysis: true
+    entity_extraction: true
+    topic_modeling: true
+    readability_scoring: true
+    
+  # Data Synthesis
+  synthesis:
+    auto_summarization: true
+    key_points_extraction: true
+    trend_identification: true
+    correlation_analysis: true
+    
+  # Quality Assessment
+  quality_assessment:
+    source_reliability: true
+    information_freshness: true
+    content_relevance: true
+    bias_detection: true
+    
+# Fact Verification
+fact_verification:
+  enabled: true
+  verification_sources: 3  # minimum sources for verification
+  confidence_threshold: 0.7
+  cross_reference_timeout: 60  # seconds
+  
+  # Verification Methods
+  methods:
+    multiple_sources: true
+    authoritative_databases: true
+    expert_validation: false  # requires human expert integration
+    
+# Report Generation
+reporting:
+  formats: ["markdown", "json", "pdf", "html"]
+  default_format: "markdown"
+  
+  # Report Sections
+  sections:
+    executive_summary: true
+    methodology: true
+    findings: true
+    conclusions: true
+    sources: true
+    appendices: false
+    
+  # Templates
+  templates:
+    research_report: "templates/research_report.md"
+    fact_check_report: "templates/fact_check.md"
+    analysis_report: "templates/analysis.md"
+    
+# Caching and Storage
+caching:
+  enabled: true
+  cache_size: 1000  # number of cached items
+  cache_ttl: 3600  # 1 hour
+  cache_search_results: true
+  cache_processed_content: true
+  
+# Vector Store Configuration
+vector_store:
+  enabled: true
+  dimension: 384  # embedding dimension
+  similarity_threshold: 0.7
+  max_documents: 10000
+  
+  # Embedding Model
+  embedding_model:
+    provider: "sentence-transformers"
+    model_name: "all-MiniLM-L6-v2"
+    batch_size: 32
+    
+# Enhanced Task Processing
+task_processing:
+  max_concurrent_tasks: 10
+  research_task_timeout: 1800  # 30 minutes
+  quick_search_timeout: 60  # 1 minute
+  
+# Enhanced Memory
+memory:
+  short_term:
+    max_size: 2000  # larger for research data
+    default_ttl: 7200  # 2 hours
+  long_term:
+    research_history: true
+    source_tracking: true
+    citation_management: true
+    
+# Performance Optimization
+performance:
+  parallel_searches: true
+  max_parallel_requests: 5
+  content_streaming: true
+  lazy_loading: true
+  
+  # Resource Management
+  cpu_intensive_tasks: true
+  memory_optimization: true
+  disk_caching: true
+  
+# Quality Control
+quality_control:
+  source_validation: true
+  content_filtering: true
+  duplicate_detection: true
+  relevance_scoring: true
+  
+  # Thresholds
+  thresholds:
+    minimum_relevance: 0.6
+    maximum_age_days: 365
+    minimum_source_credibility: 0.5
+    
+# Integration Settings
+integrations:
+  # External Services
+  external_services:
+    wikipedia: true
+    arxiv: true
+    pubmed: false
+    news_apis: true
+    
+  # Academic Databases
+  academic_databases:
+    enabled: false
+    access_required: true
+    
+# Monitoring and Analytics
+monitoring:
+  research_metrics: true
+  search_performance: true
+  source_quality_tracking: true
+  user_satisfaction: false  # requires feedback mechanism
+  
+# Development and Testing
+development:
+  mock_search_results: false
+  test_data_enabled: false
+  debug_search_queries: false
+  performance_benchmarking: false

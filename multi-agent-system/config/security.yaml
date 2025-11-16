@@ -1,0 +1,443 @@
+# Security Configuration
+# Comprehensive security settings for the multi-agent system
+
+# Global Security Settings
+security:
+  enabled: true
+  security_level: "standard"  # minimal, standard, high, maximum
+  audit_logging: true
+  compliance_mode: false  # Enable for regulated environments
+  
+# Authentication Configuration
+authentication:
+  # Authentication Methods
+  methods:
+    # API Key Authentication
+    api_key:
+      enabled: true
+      header_name: "X-API-Key"
+      query_param: "api_key"
+      key_length: 32
+      key_rotation: true
+      rotation_interval: 2592000  # 30 days
+      
+    # JWT Authentication
+    jwt:
+      enabled: true
+      algorithm: "HS256"  # HS256, RS256, ES256
+      secret_key: "${JWT_SECRET_KEY}"
+      public_key: "${JWT_PUBLIC_KEY}"  # For RS256/ES256
+      private_key: "${JWT_PRIVATE_KEY}"  # For RS256/ES256
+      expiration: 3600  # 1 hour
+      refresh_enabled: true
+      refresh_expiration: 604800  # 7 days
+      issuer: "multi-agent-system"
+      audience: "multi-agent-system-api"
+      
+    # OAuth2 Authentication
+    oauth2:
+      enabled: false
+      provider: "auth0"  # auth0, okta, google, github
+      client_id: "${OAUTH2_CLIENT_ID}"
+      client_secret: "${OAUTH2_CLIENT_SECRET}"
+      redirect_uri: "${OAUTH2_REDIRECT_URI}"
+      scopes: ["openid", "profile", "email"]
+      
+    # Basic Authentication
+    basic_auth:
+      enabled: false  # Not recommended for production
+      realm: "Multi-Agent System"
+      
+    # Mutual TLS (mTLS)
+    mtls:
+      enabled: false
+      ca_cert: "/etc/ssl/certs/ca.crt"
+      client_cert: "/etc/ssl/certs/client.crt"
+      client_key: "/etc/ssl/private/client.key"
+      verify_client: true
+  
+  # Session Management
+  session:
+    enabled: true
+    session_timeout: 1800  # 30 minutes
+    max_sessions_per_user: 5
+    session_storage: "redis"  # memory, redis, database
+    secure_cookies: true
+    httponly_cookies: true
+    samesite: "strict"  # strict, lax, none
+    
+  # Multi-Factor Authentication
+  mfa:
+    enabled: false
+    methods: ["totp", "sms", "email"]
+    backup_codes: true
+    grace_period: 300  # 5 minutes
+
+# Authorization Configuration
+authorization:
+  # Role-Based Access Control (RBAC)
+  rbac:
+    enabled: true
+    
+    # Roles Definition
+    roles:
+      admin:
+        description: "Full system access"
+        permissions: ["*"]
+        
+      operator:
+        description: "System operation and monitoring"
+        permissions:
+          - "agents:read"
+          - "agents:execute"
+          - "workflows:read"
+          - "workflows:create"
+          - "workflows:execute"
+          - "tasks:read"
+          - "tasks:create"
+          - "tasks:execute"
+          - "monitoring:read"
+          
+      developer:
+        description: "Development and testing access"
+        permissions:
+          - "agents:read"
+          - "workflows:read"
+          - "workflows:create"
+          - "tasks:read"
+          - "tasks:create"
+          - "code:execute"
+          - "debug:access"
+          
+      viewer:
+        description: "Read-only access"
+        permissions:
+          - "agents:read"
+          - "workflows:read"
+          - "tasks:read"
+          - "monitoring:read"
+          
+      agent:
+        description: "Agent-to-agent communication"
+        permissions:
+          - "agents:communicate"
+          - "tasks:execute"
+          - "memory:read"
+          - "memory:write"
+    
+    # Permission Categories
+    permissions:
+      agents: ["read", "create", "update", "delete", "execute", "communicate"]
+      workflows: ["read", "create", "update", "delete", "execute"]
+      tasks: ["read", "create", "update", "delete", "execute"]
+      memory: ["read", "write", "delete"]
+      monitoring: ["read", "configure"]
+      system: ["read", "configure", "restart", "shutdown"]
+      code: ["execute", "debug"]
+      debug: ["access", "modify"]
+      
+  # Attribute-Based Access Control (ABAC)
+  abac:
+    enabled: false
+    policy_engine: "opa"  # opa, cedar
+    policy_directory: "config/security/policies"
+    
+  # Access Control Lists (ACL)
+  acl:
+    enabled: false
+    default_policy: "deny"  # allow, deny
+    
+# Encryption Configuration
+encryption:
+  # Encryption at Rest
+  at_rest:
+    enabled: true
+    algorithm: "AES-256-GCM"
+    key_management: "local"  # local, kms, vault
+    key_rotation: true
+    rotation_interval: 7776000  # 90 days
+    
+    # Key Management Service (KMS)
+    kms:
+      provider: "aws"  # aws, azure, gcp
+      key_id: "${KMS_KEY_ID}"
+      region: "${AWS_REGION}"
+      
+    # HashiCorp Vault
+    vault:
+      address: "${VAULT_ADDR}"
+      token: "${VAULT_TOKEN}"
+      mount_path: "secret"
+      
+  # Encryption in Transit
+  in_transit:
+    enabled: true
+    tls_version: "1.3"  # 1.2, 1.3
+    cipher_suites:
+      - "TLS_AES_256_GCM_SHA384"
+      - "TLS_CHACHA20_POLY1305_SHA256"
+      - "TLS_AES_128_GCM_SHA256"
+    certificate_path: "/etc/ssl/certs/server.crt"
+    private_key_path: "/etc/ssl/private/server.key"
+    ca_certificate_path: "/etc/ssl/certs/ca.crt"
+    
+  # Message Encryption
+  message_encryption:
+    enabled: false
+    algorithm: "AES-256-GCM"
+    key_exchange: "ECDH"  # ECDH, RSA
+    
+# Network Security
+network:
+  # Firewall Configuration
+  firewall:
+    enabled: true
+    default_policy: "deny"
+    
+    # Allowed IP Ranges
+    allowed_ips:
+      - "10.0.0.0/8"      # Private network
+      - "172.16.0.0/12"   # Private network
+      - "192.168.0.0/16"  # Private network
+      
+    # Blocked Countries (ISO country codes)
+    blocked_countries: []
+    
+    # Rate Limiting by IP
+    rate_limiting:
+      enabled: true
+      requests_per_minute: 100
+      burst_size: 20
+      block_duration: 300  # 5 minutes
+      
+  # DDoS Protection
+  ddos_protection:
+    enabled: true
+    threshold: 1000  # requests per minute
+    mitigation: "rate_limit"  # rate_limit, block, captcha
+    
+  # Web Application Firewall (WAF)
+  waf:
+    enabled: false
+    provider: "cloudflare"  # cloudflare, aws, azure
+    rules: ["owasp_top_10", "sql_injection", "xss", "csrf"]
+
+# Input Validation and Sanitization
+input_validation:
+  # Request Validation
+  request_validation:
+    enabled: true
+    max_request_size: 10485760  # 10MB
+    max_header_size: 8192  # 8KB
+    max_url_length: 2048
+    
+  # Content Validation
+  content_validation:
+    enabled: true
+    allowed_content_types:
+      - "application/json"
+      - "application/x-www-form-urlencoded"
+      - "multipart/form-data"
+      - "text/plain"
+      
+  # Data Sanitization
+  sanitization:
+    enabled: true
+    html_sanitization: true
+    sql_injection_prevention: true
+    xss_prevention: true
+    script_injection_prevention: true
+    
+    # PII Detection and Masking
+    pii_protection:
+      enabled: true
+      mask_email: true
+      mask_phone: true
+      mask_ssn: true
+      mask_credit_card: true
+      custom_patterns: []
+
+# Security Headers
+security_headers:
+  enabled: true
+  
+  headers:
+    # Content Security Policy
+    content_security_policy:
+      enabled: true
+      policy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+      
+    # HTTP Strict Transport Security
+    strict_transport_security:
+      enabled: true
+      max_age: 31536000  # 1 year
+      include_subdomains: true
+      preload: true
+      
+    # X-Frame-Options
+    x_frame_options:
+      enabled: true
+      value: "DENY"  # DENY, SAMEORIGIN, ALLOW-FROM
+      
+    # X-Content-Type-Options
+    x_content_type_options:
+      enabled: true
+      value: "nosniff"
+      
+    # X-XSS-Protection
+    x_xss_protection:
+      enabled: true
+      value: "1; mode=block"
+      
+    # Referrer Policy
+    referrer_policy:
+      enabled: true
+      value: "strict-origin-when-cross-origin"
+      
+    # Permissions Policy
+    permissions_policy:
+      enabled: true
+      policy: "geolocation=(), microphone=(), camera=()"
+
+# Audit and Compliance
+audit:
+  # Audit Logging
+  audit_logging:
+    enabled: true
+    log_level: "INFO"
+    log_format: "json"
+    log_file: "data/logs/security/audit.log"
+    
+    # Events to Audit
+    events:
+      - "authentication"
+      - "authorization"
+      - "data_access"
+      - "data_modification"
+      - "system_changes"
+      - "security_events"
+      - "errors"
+      
+  # Compliance Standards
+  compliance:
+    # GDPR Compliance
+    gdpr:
+      enabled: false
+      data_retention_days: 2555  # 7 years
+      right_to_be_forgotten: true
+      data_portability: true
+      consent_management: true
+      
+    # HIPAA Compliance
+    hipaa:
+      enabled: false
+      encryption_required: true
+      access_logging: true
+      minimum_necessary: true
+      
+    # SOX Compliance
+    sox:
+      enabled: false
+      financial_data_protection: true
+      change_management: true
+      access_controls: true
+      
+    # PCI DSS Compliance
+    pci_dss:
+      enabled: false
+      cardholder_data_protection: true
+      secure_transmission: true
+      access_restrictions: true
+
+# Vulnerability Management
+vulnerability_management:
+  # Security Scanning
+  security_scanning:
+    enabled: false
+    scanner: "trivy"  # trivy, clair, snyk
+    scan_schedule: "0 2 * * *"  # Daily at 2 AM
+    
+  # Dependency Scanning
+  dependency_scanning:
+    enabled: true
+    scanner: "safety"  # safety, snyk, dependabot
+    auto_update: false
+    
+  # Code Scanning
+  code_scanning:
+    enabled: false
+    scanner: "bandit"  # bandit, semgrep, sonarqube
+    
+# Incident Response
+incident_response:
+  # Automated Response
+  automated_response:
+    enabled: true
+    
+    # Response Actions
+    actions:
+      block_ip: true
+      rate_limit: true
+      alert_admin: true
+      log_incident: true
+      
+  # Alerting
+  alerting:
+    enabled: true
+    channels: ["email", "slack", "webhook"]
+    severity_levels: ["low", "medium", "high", "critical"]
+    
+    # Alert Thresholds
+    thresholds:
+      failed_logins: 5
+      suspicious_activity: 3
+      data_breach_attempt: 1
+      
+  # Forensics
+  forensics:
+    enabled: true
+    log_retention: 2592000  # 30 days
+    evidence_collection: true
+
+# Security Testing
+security_testing:
+  # Penetration Testing
+  penetration_testing:
+    enabled: false
+    frequency: "quarterly"
+    scope: ["network", "application", "social_engineering"]
+    
+  # Vulnerability Assessment
+  vulnerability_assessment:
+    enabled: false
+    frequency: "monthly"
+    automated: true
+    
+  # Security Audits
+  security_audits:
+    enabled: false
+    frequency: "annually"
+    external_auditor: true
+
+# Environment-specific Overrides
+environments:
+  development:
+    security_level: "minimal"
+    authentication_enabled: false
+    encryption_enabled: false
+    audit_logging: false
+    
+  staging:
+    security_level: "standard"
+    authentication_enabled: true
+    encryption_enabled: true
+    audit_logging: true
+    
+  production:
+    security_level: "high"
+    authentication_enabled: true
+    encryption_enabled: true
+    audit_logging: true
+    compliance_mode: true
+    vulnerability_scanning: true
+    incident_response: true

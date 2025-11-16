@@ -1,0 +1,328 @@
+# Executor Agent Configuration
+# Specialized agent for executing tasks and operations
+
+# Inherit base configuration
+extends: base_config.yaml
+
+# Agent Identity
+agent:
+  name: "ExecutorAgent"
+  type: "executor"
+  version: "1.0.0"
+  description: "Specialized agent for executing code, commands, and operations"
+
+# Execution-Specific Settings
+execution:
+  # Execution Configuration
+  execution_timeout: 1800  # 30 minutes
+  max_concurrent_executions: 3
+  sandbox_enabled: true
+  security_enabled: true
+  
+  # Supported Execution Types
+  supported_types:
+    - "code_execution"
+    - "shell_command"
+    - "file_operation"
+    - "api_call"
+    - "workflow_execution"
+    - "batch_operation"
+    
+  # Resource Limits
+  resource_limits:
+    cpu_limit: 80  # percentage
+    memory_limit: 1024  # MB
+    disk_limit: 2048  # MB
+    network_limit: 100  # Mbps
+    
+# Code Execution
+code_execution:
+  # Supported Languages
+  allowed_languages:
+    - "python"
+    - "javascript"
+    - "bash"
+    - "shell"
+    - "powershell"  # Windows support
+    
+  # Language Configurations
+  languages:
+    python:
+      interpreter: "python3"
+      timeout: 300  # 5 minutes
+      memory_limit: 512  # MB
+      allowed_modules: ["os", "sys", "json", "requests", "numpy", "pandas"]
+      restricted_modules: ["subprocess", "multiprocessing"]
+      
+    javascript:
+      interpreter: "node"
+      timeout: 300  # 5 minutes
+      memory_limit: 512  # MB
+      allowed_packages: ["lodash", "axios", "moment"]
+      
+    bash:
+      shell: "/bin/bash"
+      timeout: 600  # 10 minutes
+      restricted_commands: ["rm -rf", "format", "shutdown", "reboot"]
+      
+  # Security Settings
+  security:
+    sandbox_directory: "/tmp/agent_sandbox"
+    file_system_isolation: true
+    network_isolation: false
+    process_isolation: true
+    
+# Shell Commands
+shell_commands:
+  # Allowed Shells
+  supported_shells: ["bash", "sh", "zsh", "powershell", "cmd"]
+  default_shell: "bash"
+  
+  # Security Restrictions
+  restricted_commands:
+    - "rm -rf"
+    - "format"
+    - "del /f"
+    - "shutdown"
+    - "reboot"
+    - "mkfs"
+    - "fdisk"
+    - "dd if="
+    
+  # Command Validation
+  validation:
+    syntax_check: true
+    security_scan: true
+    whitelist_mode: false
+    
+# File Operations
+file_operations:
+  # Supported Operations
+  operations:
+    - "read"
+    - "write"
+    - "copy"
+    - "move"
+    - "delete"
+    - "create_dir"
+    - "list_dir"
+    - "compress"
+    - "extract"
+    
+  # Security Settings
+  security:
+    sandbox_restricted: true
+    path_validation: true
+    size_limits: true
+    type_restrictions: true
+    
+  # Limits
+  limits:
+    max_file_size: 104857600  # 100MB
+    max_files_per_operation: 1000
+    max_directory_depth: 10
+    
+# API Operations
+api_operations:
+  # HTTP Methods
+  supported_methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"]
+  
+  # Authentication
+  authentication_types:
+    - "none"
+    - "api_key"
+    - "bearer_token"
+    - "basic_auth"
+    - "oauth2"
+    
+  # Request Configuration
+  requests:
+    timeout: 30  # seconds
+    max_retries: 3
+    retry_delay: 2.0  # seconds
+    max_redirects: 5
+    
+  # Response Handling
+  responses:
+    max_response_size: 10485760  # 10MB
+    stream_large_responses: true
+    auto_parse_json: true
+    
+# Workflow Execution
+workflow_execution:
+  # Workflow Settings
+  max_steps: 100
+  step_timeout: 300  # 5 minutes
+  conditional_logic: true
+  error_handling: true
+  
+  # Execution Modes
+  execution_modes:
+    sequential: true
+    parallel: true
+    conditional: true
+    loop: true
+    
+# Batch Operations
+batch_operations:
+  max_batch_size: 1000
+  parallel_execution: true
+  progress_tracking: true
+  error_tolerance: 0.1  # 10% failure rate allowed
+  
+  # Batch Types
+  batch_types:
+    - "file_batch"
+    - "api_batch"
+    - "command_batch"
+    - "code_batch"
+    
+# Sandbox Configuration
+sandbox:
+  enabled: true
+  type: "directory"  # directory, docker, vm
+  
+  # Directory Sandbox
+  directory:
+    base_path: "/tmp/agent_sandbox"
+    auto_cleanup: true
+    cleanup_interval: 3600  # 1 hour
+    max_sandbox_size: 1024  # MB
+    
+  # Docker Sandbox (if available)
+  docker:
+    enabled: false
+    image: "python:3.9-slim"
+    memory_limit: "512m"
+    cpu_limit: "0.5"
+    network_mode: "none"
+    
+# Security Enhancements
+security:
+  # Access Control
+  access_control:
+    enabled: true
+    whitelist_mode: false
+    permission_checking: true
+    
+  # Code Analysis
+  code_analysis:
+    static_analysis: true
+    malware_detection: false  # requires specialized tools
+    vulnerability_scanning: false
+    
+  # Runtime Security
+  runtime_security:
+    process_monitoring: true
+    resource_monitoring: true
+    network_monitoring: false
+    
+# Performance Optimization
+performance:
+  # Execution Optimization
+  execution:
+    precompile_code: false
+    cache_interpreters: true
+    reuse_environments: true
+    
+  # Resource Management
+  resources:
+    cpu_affinity: false
+    memory_pooling: false
+    disk_caching: true
+    
+# Result Management
+results:
+  # Storage
+  storage:
+    persist_results: true
+    compression: false
+    retention_period: 86400  # 24 hours
+    
+  # Output Handling
+  output:
+    capture_stdout: true
+    capture_stderr: true
+    max_output_size: 1048576  # 1MB
+    stream_output: false
+    
+# Enhanced Task Processing
+task_processing:
+  max_concurrent_tasks: 5
+  execution_task_timeout: 1800  # 30 minutes
+  quick_execution_timeout: 60  # 1 minute
+  
+# Enhanced Memory
+memory:
+  short_term:
+    max_size: 1500  # execution results
+    default_ttl: 3600  # 1 hour
+  long_term:
+    execution_history: true
+    script_storage: true
+    result_archiving: true
+    
+# Environment Management
+environment:
+  # Virtual Environments
+  virtual_environments:
+    python_venv: true
+    node_modules: true
+    isolated_environments: true
+    
+  # Environment Variables
+  environment_variables:
+    inherit_system: false
+    custom_variables: true
+    secure_variables: true
+    
+# Monitoring and Logging
+monitoring:
+  execution_metrics: true
+  performance_metrics: true
+  security_metrics: true
+  resource_usage: true
+  
+  # Execution Tracking
+  tracking:
+    command_history: true
+    execution_time: true
+    resource_consumption: true
+    error_tracking: true
+    
+# Error Handling
+error_handling:
+  # Recovery Strategies
+  recovery:
+    auto_retry: true
+    max_retries: 3
+    retry_delay: 5.0  # seconds
+    
+  # Error Classification
+  classification:
+    syntax_errors: true
+    runtime_errors: true
+    timeout_errors: true
+    security_errors: true
+    
+# Integration Settings
+integrations:
+  # External Tools
+  external_tools:
+    git: false
+    docker: false
+    kubernetes: false
+    
+  # Package Managers
+  package_managers:
+    pip: true
+    npm: true
+    apt: false  # requires system privileges
+    
+# Development and Testing
+development:
+  mock_executions: false
+  dry_run_mode: false
+  execution_simulation: false
+  performance_benchmarking: false
+  security_testing: false

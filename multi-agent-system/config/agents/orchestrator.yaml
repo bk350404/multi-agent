@@ -1,0 +1,167 @@
+# Orchestrator Agent Configuration
+# Central coordinator for the multi-agent system
+
+# Inherit base configuration
+extends: base_config.yaml
+
+# Agent Identity
+agent:
+  name: "OrchestratorAgent"
+  type: "orchestrator"
+  version: "1.0.0"
+  description: "Central coordinator managing workflows and task delegation"
+
+# Orchestrator-Specific Settings
+orchestrator:
+  # Coordination Strategy
+  coordination_strategy: "capability_based"  # round_robin, load_balanced, capability_based, priority_based
+  
+  # Agent Management
+  agent_management:
+    max_managed_agents: 100
+    heartbeat_timeout: 300  # 5 minutes
+    registration_timeout: 30  # seconds
+    auto_discovery: true
+    health_monitoring: true
+    
+  # Task Delegation
+  task_delegation:
+    max_concurrent_delegations: 50
+    delegation_timeout: 60  # seconds
+    load_balancing: true
+    capability_matching: strict  # strict, loose, fuzzy
+    retry_failed_delegations: true
+    max_delegation_retries: 3
+    
+  # Workflow Management
+  workflow_management:
+    max_concurrent_workflows: 10
+    workflow_timeout: 3600  # 1 hour
+    step_timeout: 300  # 5 minutes
+    auto_recovery: true
+    checkpoint_interval: 60  # seconds
+    max_workflow_steps: 100
+    
+  # Resource Management
+  resource_management:
+    cpu_allocation: 70  # percentage of system CPU
+    memory_allocation: 1024  # MB
+    disk_allocation: 2048  # MB
+    network_bandwidth: 100  # Mbps
+    
+  # Error Recovery
+  error_recovery:
+    strategy: "restart"  # restart, reassign, isolate
+    max_recovery_attempts: 3
+    recovery_delay: 30  # seconds
+    escalation_threshold: 5
+    
+  # Performance Optimization
+  performance:
+    load_balancing_algorithm: "least_connections"
+    caching_enabled: true
+    cache_size: 1000
+    cache_ttl: 300  # 5 minutes
+    
+# Enhanced Task Processing
+task_processing:
+  max_concurrent_tasks: 20  # Higher than base for orchestrator
+  task_timeout: 600  # 10 minutes
+  priority_queue: true
+  task_scheduling: "fifo"  # fifo, priority, deadline
+  
+# Enhanced Communication
+communication:
+  broadcast_enabled: true
+  multicast_groups: ["system", "agents", "workflows"]
+  message_routing: true
+  load_balancing: true
+  
+# Monitoring and Metrics
+monitoring:
+  system_metrics: true
+  agent_metrics: true
+  workflow_metrics: true
+  performance_analytics: true
+  real_time_dashboard: true
+  
+  # Alert Configuration
+  alerts:
+    agent_failure: true
+    workflow_failure: true
+    resource_exhaustion: true
+    performance_degradation: true
+    
+  # Metrics Collection
+  metrics:
+    collection_interval: 30  # seconds
+    retention_period: 86400  # 24 hours in seconds
+    aggregation_window: 300  # 5 minutes
+    
+# Security Enhancements
+security:
+  agent_authentication: true
+  message_signing: true
+  access_control: true
+  audit_logging: true
+  
+  # Role-Based Access Control
+  rbac:
+    enabled: true
+    roles:
+      - admin
+      - operator
+      - viewer
+    permissions:
+      admin: ["*"]
+      operator: ["read", "execute", "delegate"]
+      viewer: ["read"]
+      
+# High Availability
+high_availability:
+  enabled: true
+  backup_orchestrator: true
+  failover_timeout: 30  # seconds
+  data_replication: true
+  cluster_mode: false  # Enable for multi-orchestrator setup
+  
+# API Configuration
+api:
+  enabled: true
+  port: 8080
+  host: "0.0.0.0"
+  cors_enabled: true
+  rate_limiting: true
+  authentication: true
+  
+  # Endpoints
+  endpoints:
+    health: "/health"
+    metrics: "/metrics"
+    agents: "/api/v1/agents"
+    workflows: "/api/v1/workflows"
+    tasks: "/api/v1/tasks"
+    
+# Database Configuration
+database:
+  enabled: true
+  type: "sqlite"  # sqlite, postgresql, mysql
+  connection_pool_size: 10
+  query_timeout: 30  # seconds
+  backup_enabled: true
+  backup_interval: 3600  # 1 hour
+  
+# Notification System
+notifications:
+  enabled: true
+  channels: ["email", "slack", "webhook"]
+  severity_levels: ["critical", "warning", "info"]
+  rate_limiting: true
+  
+# Development and Testing
+development:
+  simulation_mode: false
+  mock_agents: false
+  test_workflows: false
+  debug_workflows: false
+  performance_profiling: false

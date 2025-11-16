@@ -1,0 +1,13 @@
+# Minimal requirements for running the multi-agent system
+pydantic==2.5.0
+pyyaml==6.0.1
+numpy==1.24.3
+aiofiles==23.2.1
+asyncio
+structlog==23.2.0
+click==8.1.7
+python-dotenv==1.0.0
+aiosqlite
+beautifulsoup4
+feedparser
+networkx

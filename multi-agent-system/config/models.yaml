@@ -1,0 +1,411 @@
+# Model Configuration
+# Configuration for AI models, embeddings, and model management
+
+# Default Model Settings
+defaults:
+  llm_provider: openai
+  embedding_provider: openai
+  temperature: 0.7
+  max_tokens: 2000
+  timeout: 30  # seconds
+  retry_attempts: 3
+  retry_delay: 1.0  # seconds
+
+# Large Language Models (LLMs)
+llm_providers:
+  # OpenAI Configuration
+  openai:
+    # API Configuration
+    api_key: "${OPENAI_API_KEY}"
+    organization: "${OPENAI_ORG_ID}"
+    base_url: "https://api.openai.com/v1"
+    timeout: 30
+    max_retries: 3
+    
+    # Available Models
+    models:
+      gpt-4:
+        name: "gpt-4"
+        max_tokens: 8192
+        context_window: 8192
+        cost_per_1k_tokens:
+          input: 0.03
+          output: 0.06
+        capabilities: ["text_generation", "reasoning", "code_generation"]
+        
+      gpt-4-turbo:
+        name: "gpt-4-1106-preview"
+        max_tokens: 4096
+        context_window: 128000
+        cost_per_1k_tokens:
+          input: 0.01
+          output: 0.03
+        capabilities: ["text_generation", "reasoning", "code_generation", "json_mode"]
+        
+      gpt-3.5-turbo:
+        name: "gpt-3.5-turbo"
+        max_tokens: 4096
+        context_window: 16385
+        cost_per_1k_tokens:
+          input: 0.0015
+          output: 0.002
+        capabilities: ["text_generation", "reasoning", "code_generation"]
+        
+      gpt-3.5-turbo-16k:
+        name: "gpt-3.5-turbo-16k"
+        max_tokens: 16384
+        context_window: 16385
+        cost_per_1k_tokens:
+          input: 0.003
+          output: 0.004
+        capabilities: ["text_generation", "reasoning", "code_generation"]
+    
+    # Default Configuration
+    default_model: "gpt-3.5-turbo"
+    default_temperature: 0.7
+    default_max_tokens: 2000
+    
+    # Rate Limiting
+    rate_limiting:
+      enabled: true
+      requests_per_minute: 3500
+      tokens_per_minute: 90000
+      
+  # Anthropic Configuration
+  anthropic:
+    # API Configuration
+    api_key: "${ANTHROPIC_API_KEY}"
+    base_url: "https://api.anthropic.com"
+    timeout: 30
+    max_retries: 3
+    
+    # Available Models
+    models:
+      claude-3-opus:
+        name: "claude-3-opus-20240229"
+        max_tokens: 4096
+        context_window: 200000
+        cost_per_1k_tokens:
+          input: 0.015
+          output: 0.075
+        capabilities: ["text_generation", "reasoning", "code_generation", "analysis"]
+        
+      claude-3-sonnet:
+        name: "claude-3-sonnet-20240229"
+        max_tokens: 4096
+        context_window: 200000
+        cost_per_1k_tokens:
+          input: 0.003
+          output: 0.015
+        capabilities: ["text_generation", "reasoning", "code_generation", "analysis"]
+        
+      claude-3-haiku:
+        name: "claude-3-haiku-20240307"
+        max_tokens: 4096
+        context_window: 200000
+        cost_per_1k_tokens:
+          input: 0.00025
+          output: 0.00125
+        capabilities: ["text_generation", "reasoning", "fast_responses"]
+    
+    # Default Configuration
+    default_model: "claude-3-sonnet-20240229"
+    default_temperature: 0.7
+    default_max_tokens: 2000
+    
+    # Rate Limiting
+    rate_limiting:
+      enabled: true
+      requests_per_minute: 1000
+      tokens_per_minute: 40000
+      
+  # Local Model Configuration
+  local:
+    # Ollama Configuration
+    ollama:
+      enabled: false
+      base_url: "http://localhost:11434"
+      timeout: 60
+      
+      models:
+        llama2:
+          name: "llama2"
+          max_tokens: 4096
+          context_window: 4096
+          capabilities: ["text_generation", "reasoning"]
+          
+        codellama:
+          name: "codellama"
+          max_tokens: 4096
+          context_window: 4096
+          capabilities: ["code_generation", "code_analysis"]
+          
+        mistral:
+          name: "mistral"
+          max_tokens: 4096
+          context_window: 8192
+          capabilities: ["text_generation", "reasoning"]
+    
+    # Hugging Face Transformers
+    huggingface:
+      enabled: false
+      cache_dir: "data/models/huggingface"
+      device: "auto"  # auto, cpu, cuda
+      
+      models:
+        gpt2:
+          name: "gpt2"
+          max_tokens: 1024
+          context_window: 1024
+          capabilities: ["text_generation"]
+          
+        bert:
+          name: "bert-base-uncased"
+          capabilities: ["text_classification", "embeddings"]
+
+# Embedding Models
+embedding_providers:
+  # OpenAI Embeddings
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+    
+    models:
+      text-embedding-ada-002:
+        name: "text-embedding-ada-002"
+        dimensions: 1536
+        max_input_tokens: 8191
+        cost_per_1k_tokens: 0.0001
+        capabilities: ["text_similarity", "search", "clustering"]
+        
+      text-embedding-3-small:
+        name: "text-embedding-3-small"
+        dimensions: 1536
+        max_input_tokens: 8191
+        cost_per_1k_tokens: 0.00002
+        capabilities: ["text_similarity", "search", "clustering"]
+        
+      text-embedding-3-large:
+        name: "text-embedding-3-large"
+        dimensions: 3072
+        max_input_tokens: 8191
+        cost_per_1k_tokens: 0.00013
+        capabilities: ["text_similarity", "search", "clustering", "high_precision"]
+    
+    default_model: "text-embedding-ada-002"
+    batch_size: 100
+    
+  # Sentence Transformers
+  sentence_transformers:
+    cache_dir: "data/models/sentence_transformers"
+    device: "auto"
+    
+    models:
+      all-MiniLM-L6-v2:
+        name: "all-MiniLM-L6-v2"
+        dimensions: 384
+        max_sequence_length: 256
+        capabilities: ["text_similarity", "search", "clustering"]
+        performance: "fast"
+        
+      all-mpnet-base-v2:
+        name: "all-mpnet-base-v2"
+        dimensions: 768
+        max_sequence_length: 384
+        capabilities: ["text_similarity", "search", "clustering"]
+        performance: "high_quality"
+        
+      multi-qa-MiniLM-L6-cos-v1:
+        name: "multi-qa-MiniLM-L6-cos-v1"
+        dimensions: 384
+        max_sequence_length: 512
+        capabilities: ["question_answering", "search"]
+        performance: "fast"
+        
+      paraphrase-multilingual-MiniLM-L12-v2:
+        name: "paraphrase-multilingual-MiniLM-L12-v2"
+        dimensions: 384
+        max_sequence_length: 128
+        capabilities: ["multilingual", "paraphrase_detection"]
+        languages: ["en", "de", "fr", "it", "es", "pl", "tr", "ru", "nl", "pt", "zh", "ja"]
+    
+    default_model: "all-MiniLM-L6-v2"
+    
+  # Cohere Embeddings
+  cohere:
+    enabled: false
+    api_key: "${COHERE_API_KEY}"
+    
+    models:
+      embed-english-v3.0:
+        name: "embed-english-v3.0"
+        dimensions: 1024
+        input_type: "search_document"
+        capabilities: ["text_similarity", "search", "clustering"]
+
+# Model Selection Strategies
+model_selection:
+  # Automatic model selection based on task
+  auto_selection:
+    enabled: true
+    
+    # Task-based selection
+    task_mapping:
+      text_generation: ["gpt-3.5-turbo", "claude-3-haiku"]
+      code_generation: ["gpt-4", "claude-3-sonnet"]
+      analysis: ["gpt-4", "claude-3-opus"]
+      reasoning: ["gpt-4", "claude-3-sonnet"]
+      fast_response: ["gpt-3.5-turbo", "claude-3-haiku"]
+      high_quality: ["gpt-4", "claude-3-opus"]
+      
+    # Cost-based selection
+    cost_optimization:
+      enabled: true
+      budget_per_request: 0.01  # dollars
+      prefer_cheaper_models: true
+      
+    # Performance-based selection
+    performance_optimization:
+      enabled: true
+      max_response_time: 10  # seconds
+      prefer_faster_models: false
+      
+  # Fallback strategy
+  fallback:
+    enabled: true
+    fallback_order:
+      - "gpt-3.5-turbo"
+      - "claude-3-haiku"
+      - "local/llama2"  # if available
+
+# Model Caching
+caching:
+  # Response caching
+  response_caching:
+    enabled: true
+    cache_size: 1000
+    ttl: 3600  # 1 hour
+    cache_key_strategy: "hash"  # hash, full
+    
+  # Model caching
+  model_caching:
+    enabled: true
+    cache_dir: "data/models/cache"
+    max_cache_size: 10737418240  # 10GB
+    
+  # Embedding caching
+  embedding_caching:
+    enabled: true
+    cache_size: 10000
+    ttl: 86400  # 24 hours
+
+# Model Monitoring
+monitoring:
+  # Usage tracking
+  usage_tracking:
+    enabled: true
+    track_tokens: true
+    track_costs: true
+    track_latency: true
+    track_errors: true
+    
+  # Performance monitoring
+  performance_monitoring:
+    enabled: true
+    response_time_threshold: 10  # seconds
+    error_rate_threshold: 0.05  # 5%
+    
+  # Cost monitoring
+  cost_monitoring:
+    enabled: true
+    daily_budget: 100  # dollars
+    monthly_budget: 2000  # dollars
+    alert_threshold: 0.8  # 80% of budget
+    
+  # Quality monitoring
+  quality_monitoring:
+    enabled: false  # requires human evaluation
+    sample_rate: 0.1  # 10%
+
+# Model Security
+security:
+  # Input sanitization
+  input_sanitization:
+    enabled: true
+    max_input_length: 100000
+    filter_pii: true
+    filter_sensitive_data: true
+    
+  # Output filtering
+  output_filtering:
+    enabled: true
+    filter_harmful_content: true
+    filter_pii: true
+    
+  # API key management
+  api_key_management:
+    rotation_enabled: false
+    rotation_interval: 2592000  # 30 days
+    key_validation: true
+
+# Model Fine-tuning
+fine_tuning:
+  # OpenAI Fine-tuning
+  openai:
+    enabled: false
+    training_data_path: "data/training"
+    validation_split: 0.2
+    epochs: 3
+    batch_size: 1
+    learning_rate_multiplier: 0.1
+    
+  # Local Fine-tuning
+  local:
+    enabled: false
+    framework: "transformers"  # transformers, pytorch
+    device: "auto"
+    training_data_path: "data/training"
+
+# Model Evaluation
+evaluation:
+  # Automatic evaluation
+  auto_evaluation:
+    enabled: false
+    metrics: ["perplexity", "bleu", "rouge"]
+    evaluation_dataset: "data/evaluation"
+    
+  # Benchmarking
+  benchmarking:
+    enabled: false
+    benchmark_datasets: ["hellaswag", "arc", "truthfulqa"]
+    
+  # A/B Testing
+  ab_testing:
+    enabled: false
+    test_percentage: 0.1  # 10% of traffic
+    metrics: ["response_quality", "user_satisfaction", "task_completion"]
+
+# Environment-specific Overrides
+environments:
+  development:
+    default_provider: openai
+    default_model: gpt-3.5-turbo
+    caching_enabled: true
+    monitoring_enabled: true
+    cost_monitoring_enabled: false
+    
+  staging:
+    default_provider: openai
+    default_model: gpt-3.5-turbo
+    caching_enabled: true
+    monitoring_enabled: true
+    cost_monitoring_enabled: true
+    
+  production:
+    default_provider: openai
+    default_model: gpt-4
+    caching_enabled: true
+    monitoring_enabled: true
+    cost_monitoring_enabled: true
+    fallback_enabled: true
+    auto_selection_enabled: true

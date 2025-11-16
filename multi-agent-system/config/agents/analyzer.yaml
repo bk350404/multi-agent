@@ -1,0 +1,321 @@
+# Analyzer Agent Configuration
+# Specialized agent for data analysis and pattern recognition
+
+# Inherit base configuration
+extends: base_config.yaml
+
+# Agent Identity
+agent:
+  name: "AnalyzerAgent"
+  type: "analyzer"
+  version: "1.0.0"
+  description: "Specialized agent for data analysis, pattern recognition, and insights generation"
+
+# Analysis-Specific Settings
+analysis:
+  # Analysis Configuration
+  analysis_timeout: 600  # 10 minutes
+  max_concurrent_analyses: 5
+  cache_results: true
+  auto_visualization: true
+  
+  # Supported Analysis Types
+  supported_types:
+    - "statistical"
+    - "pattern_recognition"
+    - "sentiment_analysis"
+    - "trend_analysis"
+    - "anomaly_detection"
+    - "correlation_analysis"
+    - "classification"
+    - "clustering"
+    - "time_series"
+    - "regression"
+    
+  # Data Processing
+  data_processing:
+    max_data_size: 104857600  # 100MB
+    streaming_enabled: true
+    batch_processing: true
+    parallel_processing: true
+    
+# Statistical Analysis
+statistical_analysis:
+  # Basic Statistics
+  basic_stats:
+    descriptive: true
+    inferential: true
+    hypothesis_testing: true
+    confidence_intervals: true
+    
+  # Advanced Statistics
+  advanced_stats:
+    multivariate_analysis: true
+    bayesian_analysis: false  # requires specialized libraries
+    survival_analysis: false
+    time_series_analysis: true
+    
+  # Distribution Analysis
+  distributions:
+    normality_tests: true
+    distribution_fitting: true
+    outlier_detection: true
+    
+# Machine Learning
+machine_learning:
+  # Supervised Learning
+  supervised:
+    classification: true
+    regression: true
+    ensemble_methods: true
+    cross_validation: true
+    
+  # Unsupervised Learning
+  unsupervised:
+    clustering: true
+    dimensionality_reduction: true
+    association_rules: false
+    
+  # Model Management
+  models:
+    auto_selection: true
+    hyperparameter_tuning: false  # computationally expensive
+    model_persistence: true
+    performance_tracking: true
+    
+# Pattern Recognition
+pattern_recognition:
+  # Pattern Types
+  pattern_types:
+    sequential: true
+    cyclical: true
+    seasonal: true
+    anomalous: true
+    spatial: false  # requires specialized libraries
+    
+  # Algorithms
+  algorithms:
+    clustering: ["kmeans", "dbscan", "hierarchical"]
+    classification: ["svm", "random_forest", "naive_bayes"]
+    neural_networks: false  # requires deep learning libraries
+    
+# Sentiment Analysis
+sentiment_analysis:
+  # Analysis Scope
+  scope:
+    document_level: true
+    sentence_level: true
+    aspect_based: false  # requires specialized models
+    
+  # Sentiment Types
+  sentiment_types:
+    polarity: true  # positive, negative, neutral
+    emotion: false  # requires emotion detection models
+    intensity: true  # strength of sentiment
+    
+  # Language Support
+  languages: ["en", "es", "fr", "de"]
+  
+# Anomaly Detection
+anomaly_detection:
+  # Detection Methods
+  methods:
+    statistical: true
+    machine_learning: true
+    rule_based: true
+    ensemble: true
+    
+  # Sensitivity Levels
+  sensitivity_levels: ["low", "medium", "high"]
+  default_sensitivity: "medium"
+  
+  # Real-time Detection
+  real_time: true
+  streaming_window: 1000  # data points
+  
+# Time Series Analysis
+time_series:
+  # Analysis Types
+  analysis_types:
+    trend_analysis: true
+    seasonality_detection: true
+    forecasting: true
+    change_point_detection: true
+    
+  # Forecasting
+  forecasting:
+    methods: ["arima", "exponential_smoothing", "linear_regression"]
+    forecast_horizon: 30  # periods
+    confidence_intervals: true
+    
+# Data Visualization
+visualization:
+  enabled: true
+  auto_generate: true
+  
+  # Chart Types
+  chart_types:
+    - "line"
+    - "bar"
+    - "scatter"
+    - "histogram"
+    - "box_plot"
+    - "heatmap"
+    - "correlation_matrix"
+    - "distribution_plot"
+    
+  # Export Formats
+  export_formats: ["png", "svg", "pdf", "html"]
+  default_format: "png"
+  
+  # Styling
+  styling:
+    theme: "default"
+    color_palette: "viridis"
+    figure_size: [10, 6]
+    dpi: 300
+    
+# Data Quality Assessment
+data_quality:
+  # Quality Checks
+  checks:
+    completeness: true
+    consistency: true
+    accuracy: true
+    validity: true
+    uniqueness: true
+    
+  # Thresholds
+  thresholds:
+    missing_data_threshold: 0.1  # 10%
+    outlier_threshold: 0.05  # 5%
+    consistency_threshold: 0.95  # 95%
+    
+# Performance Optimization
+performance:
+  # Computation
+  computation:
+    use_numpy: true
+    use_pandas: true
+    use_scipy: true
+    use_sklearn: true
+    
+  # Memory Management
+  memory:
+    chunk_size: 10000  # rows
+    lazy_loading: true
+    memory_mapping: false
+    garbage_collection: true
+    
+  # Parallel Processing
+  parallel:
+    enabled: true
+    max_workers: 4
+    backend: "threading"  # threading, multiprocessing
+    
+# Result Management
+results:
+  # Storage
+  storage:
+    persist_results: true
+    compression: true
+    format: "pickle"  # pickle, json, parquet
+    
+  # Metadata
+  metadata:
+    include_metadata: true
+    track_provenance: true
+    version_results: true
+    
+  # Sharing
+  sharing:
+    export_enabled: true
+    api_access: true
+    report_generation: true
+    
+# Enhanced Task Processing
+task_processing:
+  max_concurrent_tasks: 8  # Higher for analysis workloads
+  analysis_task_timeout: 1800  # 30 minutes
+  quick_analysis_timeout: 300  # 5 minutes
+  
+# Enhanced Memory
+memory:
+  short_term:
+    max_size: 3000  # larger for analysis data
+    default_ttl: 10800  # 3 hours
+  long_term:
+    analysis_history: true
+    model_storage: true
+    result_caching: true
+    
+# Resource Management
+resources:
+  # CPU
+  cpu:
+    intensive_tasks: true
+    max_cpu_usage: 80  # percentage
+    
+  # Memory
+  memory:
+    max_memory_usage: 2048  # MB
+    swap_usage: false
+    
+  # Disk
+  disk:
+    temp_storage: true
+    max_temp_size: 5120  # MB
+    cleanup_interval: 3600  # 1 hour
+    
+# Integration Settings
+integrations:
+  # Data Sources
+  data_sources:
+    databases: true
+    files: true
+    apis: true
+    streams: true
+    
+  # External Libraries
+  external_libraries:
+    numpy: true
+    pandas: true
+    scipy: true
+    scikit_learn: true
+    matplotlib: true
+    seaborn: true
+    
+# Quality Assurance
+quality_assurance:
+  # Validation
+  validation:
+    input_validation: true
+    result_validation: true
+    statistical_significance: true
+    
+  # Testing
+  testing:
+    unit_tests: true
+    integration_tests: true
+    performance_tests: false
+    
+# Monitoring and Metrics
+monitoring:
+  analysis_metrics: true
+  performance_metrics: true
+  quality_metrics: true
+  resource_usage: true
+  
+  # Alerts
+  alerts:
+    long_running_analysis: true
+    memory_exhaustion: true
+    analysis_failures: true
+    
+# Development and Testing
+development:
+  mock_data_generation: false
+  synthetic_datasets: false
+  benchmark_datasets: false
+  performance_profiling: false
+  debug_analysis: false
